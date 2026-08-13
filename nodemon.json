@@ -1,0 +1,6 @@
+{
+  "watch": ["src", "generated/prisma"],
+  "ext": "ts,json",
+  "ignore": ["src/**/*.test.ts", "tests/**/*", "logs"],
+  "exec": "tsx src/server.ts"
+}

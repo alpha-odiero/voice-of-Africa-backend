@@ -1,0 +1,196 @@
+2026-08-05T18:49:58.060Z [[32minfo[39m]: Database connection established
+2026-08-05T18:49:58.081Z [[32minfo[39m]: API listening on http://localhost:4000
+2026-08-05T18:49:58.084Z [[32minfo[39m]: API docs: http://localhost:4000/api/v1/docs
+2026-08-05T19:44:37.151Z [[31merror[39m]: Unhandled error {"error":"\nInvalid `prisma.user.count()` invocation in\nC:\\Users\\lenovo\\Desktop\\story-platform-backend\\src\\repositories\\user.repository.ts:110:19\n\n  107 const roleFilter = { userRoles: { some: { role: { name: \"AUTHOR\" } } } };\n  108 const where = { deletedAt: null, isActive: true, ...roleFilter };\n  109 const [total, items] = await Promise.all([\n→ 110   prisma.user.count(\nDatabase error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30006ms\n    (pool connections: active=0 idle=0 limit=10)`"}
+PrismaClientKnownRequestError: 
+Invalid `prisma.user.count()` invocation in
+C:\Users\lenovo\Desktop\story-platform-backend\src\repositories\user.repository.ts:110:19
+
+  107 const roleFilter = { userRoles: { some: { role: { name: "AUTHOR" } } } };
+  108 const where = { deletedAt: null, isActive: true, ...roleFilter };
+  109 const [total, items] = await Promise.all([
+→ 110   prisma.user.count(
+Database error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30006ms
+    (pool connections: active=0 idle=0 limit=10)`
+    at Jr.handleRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:237:13)
+    at Jr.handleAndLogRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:183:12)
+    at Jr.request (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:152:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+    at async Promise.all (index 0)
+    at async Object.listAuthors (C:\Users\lenovo\Desktop\story-platform-backend\src\repositories\user.repository.ts:109:28)
+    at async UserService.listAuthors (C:\Users\lenovo\Desktop\story-platform-backend\src\services\user.service.ts:254:30)
+    at async <anonymous> (C:\Users\lenovo\Desktop\story-platform-backend\src\controllers\author.controller.ts:21:20)
+2026-08-05T19:44:37.192Z [[31merror[39m]: Unhandled error {"error":"\nInvalid `prisma.category.findMany()` invocation in\nC:\\Users\\lenovo\\Desktop\\story-platform-backend\\src\\repositories\\catalog.repository.ts:6:28\n\n  3 /** Lookup + listing for categories and tags (the \"catalog\"). */\n  4 export const catalogRepository = {\n  5   listCategories() {\n→ 6     return prisma.category.findMany(\nDatabase error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30233ms\n    (pool connections: active=0 idle=0 limit=10)`"}
+PrismaClientKnownRequestError: 
+Invalid `prisma.category.findMany()` invocation in
+C:\Users\lenovo\Desktop\story-platform-backend\src\repositories\catalog.repository.ts:6:28
+
+  3 /** Lookup + listing for categories and tags (the "catalog"). */
+  4 export const catalogRepository = {
+  5   listCategories() {
+→ 6     return prisma.category.findMany(
+Database error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30233ms
+    (pool connections: active=0 idle=0 limit=10)`
+    at Jr.handleRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:237:13)
+    at Jr.handleAndLogRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:183:12)
+    at Jr.request (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:152:12)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at runNextTicks (node:internal/process/task_queues:68:3)
+    at process.processTimers (node:internal/timers:538:9)
+    at async a (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+    at async Object.listCategories (C:\Users\lenovo\Desktop\story-platform-backend\src\services\catalog.service.ts:12:19)
+    at async <anonymous> (C:\Users\lenovo\Desktop\story-platform-backend\src\controllers\catalog.controller.ts:14:19)
+2026-08-05T19:44:37.195Z [[31merror[39m]: Unhandled error {"error":"\nInvalid `prisma.story.findMany()` invocation in\nC:\\Users\\lenovo\\Desktop\\story-platform-backend\\src\\repositories\\story.repository.ts:304:62\n\n  301 },\n  302 \n  303 /** Trend-ranked published stories (views weighted above recency). */\n→ 304 async listTrending(limit: number) {    return prisma.story.findMany(\nDatabase error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30238ms\n    (pool connections: active=0 idle=0 limit=10)`"}
+PrismaClientKnownRequestError: 
+Invalid `prisma.story.findMany()` invocation in
+C:\Users\lenovo\Desktop\story-platform-backend\src\repositories\story.repository.ts:304:62
+
+  301 },
+  302 
+  303 /** Trend-ranked published stories (views weighted above recency). */
+→ 304 async listTrending(limit: number) {    return prisma.story.findMany(
+Database error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30238ms
+    (pool connections: active=0 idle=0 limit=10)`
+    at Jr.handleRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:237:13)
+    at Jr.handleAndLogRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:183:12)
+    at Jr.request (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:152:12)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at runNextTicks (node:internal/process/task_queues:68:3)
+    at process.processTimers (node:internal/timers:538:9)
+    at async a (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+    at async Object.listTrending (C:\Users\lenovo\Desktop\story-platform-backend\src\services\story.service.ts:351:19)
+    at async <anonymous> (C:\Users\lenovo\Desktop\story-platform-backend\src\controllers\story.controller.ts:28:19)
+2026-08-05T19:44:37.197Z [[31merror[39m]: Unhandled error {"error":"\nInvalid `prisma.story.count()` invocation in\nC:\\Users\\lenovo\\Desktop\\story-platform-backend\\src\\repositories\\story.repository.ts:362:20\n\n  359   visibility: \"PUBLIC\",\n  360 };\n  361 const [total, items] = await Promise.all([\n→ 362   prisma.story.count(\nDatabase error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30225ms\n    (pool connections: active=0 idle=0 limit=10)`"}
+PrismaClientKnownRequestError: 
+Invalid `prisma.story.count()` invocation in
+C:\Users\lenovo\Desktop\story-platform-backend\src\repositories\story.repository.ts:362:20
+
+  359   visibility: "PUBLIC",
+  360 };
+  361 const [total, items] = await Promise.all([
+→ 362   prisma.story.count(
+Database error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30225ms
+    (pool connections: active=0 idle=0 limit=10)`
+    at Jr.handleRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:237:13)
+    at Jr.handleAndLogRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:183:12)
+    at Jr.request (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:152:12)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at runNextTicks (node:internal/process/task_queues:68:3)
+    at process.processTimers (node:internal/timers:538:9)
+    at async a (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+    at async Promise.all (index 0)
+    at async Object.listLatest (C:\Users\lenovo\Desktop\story-platform-backend\src\repositories\story.repository.ts:361:28)
+    at async Object.listLatest (C:\Users\lenovo\Desktop\story-platform-backend\src\services\story.service.ts:389:30)
+2026-08-05T19:44:52.760Z [[31merror[39m]: Unhandled error {"error":"\nInvalid `prisma.category.findMany()` invocation in\nC:\\Users\\lenovo\\Desktop\\story-platform-backend\\src\\repositories\\catalog.repository.ts:6:28\n\n  3 /** Lookup + listing for categories and tags (the \"catalog\"). */\n  4 export const catalogRepository = {\n  5   listCategories() {\n→ 6     return prisma.category.findMany(\nDatabase error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30004ms\n    (pool connections: active=0 idle=0 limit=10)`"}
+PrismaClientKnownRequestError: 
+Invalid `prisma.category.findMany()` invocation in
+C:\Users\lenovo\Desktop\story-platform-backend\src\repositories\catalog.repository.ts:6:28
+
+  3 /** Lookup + listing for categories and tags (the "catalog"). */
+  4 export const catalogRepository = {
+  5   listCategories() {
+→ 6     return prisma.category.findMany(
+Database error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30004ms
+    (pool connections: active=0 idle=0 limit=10)`
+    at Jr.handleRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:237:13)
+    at Jr.handleAndLogRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:183:12)
+    at Jr.request (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:152:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+    at async Object.listCategories (C:\Users\lenovo\Desktop\story-platform-backend\src\services\catalog.service.ts:12:19)
+    at async <anonymous> (C:\Users\lenovo\Desktop\story-platform-backend\src\controllers\catalog.controller.ts:14:19)
+2026-08-05T19:44:52.782Z [[31merror[39m]: Unhandled error {"error":"\nInvalid `prisma.story.findMany()` invocation in\nC:\\Users\\lenovo\\Desktop\\story-platform-backend\\src\\repositories\\story.repository.ts:304:62\n\n  301 },\n  302 \n  303 /** Trend-ranked published stories (views weighted above recency). */\n→ 304 async listTrending(limit: number) {    return prisma.story.findMany(\nDatabase error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30009ms\n    (pool connections: active=0 idle=0 limit=10)`"}
+PrismaClientKnownRequestError: 
+Invalid `prisma.story.findMany()` invocation in
+C:\Users\lenovo\Desktop\story-platform-backend\src\repositories\story.repository.ts:304:62
+
+  301 },
+  302 
+  303 /** Trend-ranked published stories (views weighted above recency). */
+→ 304 async listTrending(limit: number) {    return prisma.story.findMany(
+Database error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30009ms
+    (pool connections: active=0 idle=0 limit=10)`
+    at Jr.handleRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:237:13)
+    at Jr.handleAndLogRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:183:12)
+    at Jr.request (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:152:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+    at async Object.listTrending (C:\Users\lenovo\Desktop\story-platform-backend\src\services\story.service.ts:351:19)
+    at async <anonymous> (C:\Users\lenovo\Desktop\story-platform-backend\src\controllers\story.controller.ts:28:19)
+2026-08-05T19:44:52.804Z [[31merror[39m]: Unhandled error {"error":"\nInvalid `prisma.story.count()` invocation in\nC:\\Users\\lenovo\\Desktop\\story-platform-backend\\src\\repositories\\story.repository.ts:362:20\n\n  359   visibility: \"PUBLIC\",\n  360 };\n  361 const [total, items] = await Promise.all([\n→ 362   prisma.story.count(\nDatabase error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30030ms\n    (pool connections: active=0 idle=0 limit=10)`"}
+PrismaClientKnownRequestError: 
+Invalid `prisma.story.count()` invocation in
+C:\Users\lenovo\Desktop\story-platform-backend\src\repositories\story.repository.ts:362:20
+
+  359   visibility: "PUBLIC",
+  360 };
+  361 const [total, items] = await Promise.all([
+→ 362   prisma.story.count(
+Database error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30030ms
+    (pool connections: active=0 idle=0 limit=10)`
+    at Jr.handleRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:237:13)
+    at Jr.handleAndLogRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:183:12)
+    at Jr.request (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:152:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+    at async Promise.all (index 0)
+    at async Object.listLatest (C:\Users\lenovo\Desktop\story-platform-backend\src\repositories\story.repository.ts:361:28)
+    at async Object.listLatest (C:\Users\lenovo\Desktop\story-platform-backend\src\services\story.service.ts:389:30)
+    at async <anonymous> (C:\Users\lenovo\Desktop\story-platform-backend\src\controllers\story.controller.ts:35:20)
+2026-08-05T19:44:52.808Z [[31merror[39m]: Unhandled error {"error":"\nInvalid `prisma.user.count()` invocation in\nC:\\Users\\lenovo\\Desktop\\story-platform-backend\\src\\repositories\\user.repository.ts:110:19\n\n  107 const roleFilter = { userRoles: { some: { role: { name: \"AUTHOR\" } } } };\n  108 const where = { deletedAt: null, isActive: true, ...roleFilter };\n  109 const [total, items] = await Promise.all([\n→ 110   prisma.user.count(\nDatabase error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30025ms\n    (pool connections: active=0 idle=0 limit=10)`"}
+PrismaClientKnownRequestError: 
+Invalid `prisma.user.count()` invocation in
+C:\Users\lenovo\Desktop\story-platform-backend\src\repositories\user.repository.ts:110:19
+
+  107 const roleFilter = { userRoles: { some: { role: { name: "AUTHOR" } } } };
+  108 const where = { deletedAt: null, isActive: true, ...roleFilter };
+  109 const [total, items] = await Promise.all([
+→ 110   prisma.user.count(
+Database error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30025ms
+    (pool connections: active=0 idle=0 limit=10)`
+    at Jr.handleRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:237:13)
+    at Jr.handleAndLogRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:183:12)
+    at Jr.request (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:152:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+    at async Promise.all (index 0)
+    at async Object.listAuthors (C:\Users\lenovo\Desktop\story-platform-backend\src\repositories\user.repository.ts:109:28)
+    at async UserService.listAuthors (C:\Users\lenovo\Desktop\story-platform-backend\src\services\user.service.ts:254:30)
+    at async <anonymous> (C:\Users\lenovo\Desktop\story-platform-backend\src\controllers\author.controller.ts:21:20)
+2026-08-05T19:45:26.775Z [[31merror[39m]: Unhandled error {"error":"\nInvalid `prisma.user.findUnique()` invocation in\nC:\\Users\\lenovo\\Desktop\\story-platform-backend\\src\\repositories\\user.repository.ts:67:24\n\n  64 export const userRepository = {\n  65   /** Finds a user by email including the password hash (auth only). */\n  66   findByEmailWithCredentials(email: string) {\n→ 67     return prisma.user.findUnique(\nDatabase error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30015ms\n    (pool connections: active=0 idle=0 limit=10)`"}
+PrismaClientKnownRequestError: 
+Invalid `prisma.user.findUnique()` invocation in
+C:\Users\lenovo\Desktop\story-platform-backend\src\repositories\user.repository.ts:67:24
+
+  64 export const userRepository = {
+  65   /** Finds a user by email including the password hash (auth only). */
+  66   findByEmailWithCredentials(email: string) {
+→ 67     return prisma.user.findUnique(
+Database error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30015ms
+    (pool connections: active=0 idle=0 limit=10)`
+    at Jr.handleRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:237:13)
+    at Jr.handleAndLogRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:183:12)
+    at Jr.request (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:152:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+    at async AuthService.login (C:\Users\lenovo\Desktop\story-platform-backend\src\services\auth.service.ts:86:18)
+    at async <anonymous> (C:\Users\lenovo\Desktop\story-platform-backend\src\controllers\auth.controller.ts:20:20)
+2026-08-05T20:42:06.314Z [[31merror[39m]: Unhandled error {"error":"\nInvalid `prisma.user.findUnique()` invocation in\nC:\\Users\\lenovo\\Desktop\\story-platform-backend\\src\\repositories\\user.repository.ts:67:24\n\n  64 export const userRepository = {\n  65   /** Finds a user by email including the password hash (auth only). */\n  66   findByEmailWithCredentials(email: string) {\n→ 67     return prisma.user.findUnique(\nDatabase error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30029ms\n    (pool connections: active=0 idle=0 limit=10)`"}
+PrismaClientKnownRequestError: 
+Invalid `prisma.user.findUnique()` invocation in
+C:\Users\lenovo\Desktop\story-platform-backend\src\repositories\user.repository.ts:67:24
+
+  64 export const userRepository = {
+  65   /** Finds a user by email including the password hash (auth only). */
+  66   findByEmailWithCredentials(email: string) {
+→ 67     return prisma.user.findUnique(
+Database error. Code: `45028`. Message: `pool timeout: failed to retrieve a connection from pool after 30029ms
+    (pool connections: active=0 idle=0 limit=10)`
+    at Jr.handleRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:237:13)
+    at Jr.handleAndLogRequestError (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:183:12)
+    at Jr.request (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\RequestHandler.ts:152:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async a (C:\Users\lenovo\Desktop\story-platform-backend\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+    at async AuthService.register (C:\Users\lenovo\Desktop\story-platform-backend\src\services\auth.service.ts:58:26)
+    at async <anonymous> (C:\Users\lenovo\Desktop\story-platform-backend\src\controllers\auth.controller.ts:15:22)
