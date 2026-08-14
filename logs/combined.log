@@ -1911,3 +1911,7 @@
 {"level":"info","message":"SMTP connection and credentials verified","timestamp":"2026-08-13T17:33:34.448Z"}
 {"level":"info","message":"SIGINT received — shutting down gracefully","timestamp":"2026-08-13T17:37:14.457Z"}
 {"level":"info","message":"SIGINT received — shutting down gracefully","timestamp":"2026-08-13T17:37:15.147Z"}
+{"level":"info","message":"Database connection established","timestamp":"2026-08-13T17:38:27.630Z"}
+{"level":"info","message":"API listening on http://localhost:4000","timestamp":"2026-08-13T17:38:27.660Z"}
+{"level":"info","message":"API docs: http://localhost:4000/api/v1/docs","timestamp":"2026-08-13T17:38:27.661Z"}
+{"level":"info","message":"SMTP connection and credentials verified","timestamp":"2026-08-13T17:38:39.925Z"}
